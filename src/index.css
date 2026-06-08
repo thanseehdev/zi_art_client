@@ -1,0 +1,41 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #1F204F;
+  --color-lavender: #DCBAD9;
+  --color-green: #16985A;
+  --color-softBg: #fcfbf7;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --shadow-soft: 0 24px 60px rgba(31, 32, 79, 0.14);
+  --shadow-card: 0 10px 30px rgba(31, 32, 79, 0.08);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, sans-serif;
+  background:
+    radial-gradient(circle at 92% 18%, rgba(134, 220, 172, 0.35), transparent 38%),
+    radial-gradient(circle at 6% 88%, rgba(255, 188, 95, 0.28), transparent 42%),
+    radial-gradient(circle at 12% 10%, rgba(31, 32, 79, 0.18), transparent 36%),
+    radial-gradient(circle at 88% 90%, rgba(220, 186, 217, 0.42), transparent 40%),
+    #fcfbf7;
+  color: #08091d;
+}
+
+* {
+  box-sizing: border-box;
+}
+*:not(input):not(textarea) {
+  caret-color: transparent;
+}
+
+/* INPUT FIX */
+input, textarea {
+  caret-color: auto;
+}
