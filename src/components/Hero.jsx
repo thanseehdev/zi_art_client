@@ -19,9 +19,9 @@ export default function Hero() {
           <div className="flex items-center justify-center gap-3">
             <div className="flex -space-x-3">
               {[
-                "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=200&auto=format&fit=crop",
-                "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200&auto=format&fit=crop",
-                "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=200&auto=format&fit=crop",
+                "/hero1.jpg",
+                "/hero2.jpg",
+                "/hero3.jpg",
               ].map((src, i) => (
                 <img
                   key={i}
@@ -33,7 +33,7 @@ export default function Hero() {
             </div>
 
             <span className="text-left text-[12px] leading-4 text-[#686878]">
-              Meet Our Artist
+              Our New Artwork
             </span>
           </div>
         </div>

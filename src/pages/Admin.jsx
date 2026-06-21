@@ -78,47 +78,54 @@ export default function Admin() {
     }
   };
 
-  const handleAddProduct = async (e) => {
-    e.preventDefault();
+ const handleAddProduct = async (e) => {
+  e.preventDefault();
 
-    if (!title.trim() || !price || !imageFile) {
-      toast.error("Please fill in all fields and select an image");
-      return;
-    }
+  // Remove price from required validation
+  if (!title.trim() || !imageFile) {
+    toast.error("Please fill in title and select an image");
+    return;
+  }
 
-    try {
-      setSubmitting(true);
-      
-      const formData = new FormData();
-      formData.append("title", title);
+  try {
+    setSubmitting(true);
+    
+    const formData = new FormData();
+    formData.append("title", title);
+
+    // Only append price if it exists
+    if (price) {
       formData.append("price", price);
-      formData.append("image", imageFile);
-
-      const response = await createProduct(formData, password);
-      
-      if (response.success) {
-        toast.success("Artwork added successfully!");
-        // Reset form
-        setTitle("");
-        setPrice("");
-        setImageFile(null);
-        setImagePreview(null);
-        // Refresh products list
-        fetchAdminProducts();
-      }
-    } catch (err) {
-      console.error("Error creating product:", err);
-      const errMsg = err.response?.data?.message || "Failed to add product.";
-      toast.error(errMsg);
-      
-      if (err.response?.status === 401) {
-        // Auth failed, reset auth status
-        handleLogout();
-      }
-    } finally {
-      setSubmitting(false);
     }
-  };
+
+    formData.append("image", imageFile);
+
+    const response = await createProduct(formData, password);
+    
+    if (response.success) {
+      toast.success("Artwork added successfully!");
+      
+      // Reset form
+      setTitle("");
+      setPrice("");
+      setImageFile(null);
+      setImagePreview(null);
+
+      // Refresh products list
+      fetchAdminProducts();
+    }
+  } catch (err) {
+    console.error("Error creating product:", err);
+    const errMsg = err.response?.data?.message || "Failed to add product.";
+    toast.error(errMsg);
+    
+    if (err.response?.status === 401) {
+      handleLogout();
+    }
+  } finally {
+    setSubmitting(false);
+  }
+};
 
   const handleDeleteProduct = async (id) => {
     if (!window.confirm("Are you sure you want to delete this artwork? This action cannot be undone.")) {
@@ -217,18 +224,20 @@ export default function Admin() {
               </div>
 
               {/* Price Input */}
-              <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-[#4e4e5a]">Price (INR ₹)</label>
-                <input
-                  type="number"
-                  placeholder="e.g. 2500"
-                  value={price}
-                  onChange={(e) => setPrice(e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl border border-[#d2d2db] focus:border-green focus:ring-1 focus:ring-green outline-none bg-white/70 text-sm transition"
-                  min="0"
-                  required
-                />
-              </div>
+<div className="space-y-1.5">
+  <label className="text-xs font-semibold text-[#4e4e5a]">
+    Price (INR ₹) <span className="text-gray-400">(optional)</span>
+  </label>
+
+  <input
+    type="number"
+    placeholder="e.g. 2500"
+    value={price}
+    onChange={(e) => setPrice(e.target.value)}
+    className="w-full px-4 py-3 rounded-xl border border-[#d2d2db] focus:border-green focus:ring-1 focus:ring-green outline-none bg-white/70 text-sm transition"
+    min="0"
+  />
+</div>
 
               {/* File Upload Input */}
               <div className="space-y-1.5">

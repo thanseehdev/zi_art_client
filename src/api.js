@@ -1,7 +1,8 @@
 import axios from 'axios';
 
 // Detect if running on localhost to set base API URL
-const API_URL = "https://zi-art-server.vercel.app/api" || 'http://localhost:5000/api';
+const API_URL = "https://zi-art-server.vercel.app/api";
+// const API_URL ='http://localhost:5000/api';
 
 const api = axios.create({
   baseURL: API_URL,
